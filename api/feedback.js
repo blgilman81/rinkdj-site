@@ -100,6 +100,11 @@ module.exports = async function handler(req, res) {
 
   try {
     // A retry of a report we already filed: answer 200 and file nothing.
+    // Recent issues first (consistent right away), then search (lags a minute, but reaches older ones).
+    const recent = await gh(`/repos/${REPO}/issues?labels=feedback&state=all&sort=created&direction=desc&per_page=50`);
+    if (recent.ok && (await recent.json()).some((i) => String(i.body || "").includes(id))) {
+      return send(200, { ok: true, repeat: true });
+    }
     const q = encodeURIComponent(`repo:${REPO} is:issue label:feedback "${id}"`);
     const found = await gh(`/search/issues?q=${q}&per_page=1`);
     if (found.ok && ((await found.json()).total_count || 0) > 0) return send(200, { ok: true, repeat: true });
