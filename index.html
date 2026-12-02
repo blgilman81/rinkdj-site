@@ -1,7 +1,136 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rink DJ</title><link rel="stylesheet" href="style.css"></head><body><main>
-<nav><a href="index.html">Rink DJ</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
-<h1>Rink DJ</h1><p class="sub">A sound board for the parent running music at youth hockey games.</p>
-<div class="card"><p>Big buttons for Goal, Stoppage, Hype, Penalty and up to 8 of your own. Tap to play the next song, tap again to fade out. Start every song at the right spot, shuffle without repeats, and keep separate boards for each team.</p>
-<p>Play songs saved on your phone, or Apple Music songs on iPhone. "Get ready" checks your streaming songs are downloaded before you lose service at the rink.</p></div>
-</main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rink DJ: Hockey Soundboard – game-day music in one tap</title>
+<meta name="description" content="Rink DJ is a free hockey soundboard for iPhone and Android. A button for every game moment – goals, penalties, whistles – songs that start at the right spot, and one-tap fades.">
+<meta name="theme-color" content="#0D1016">
+<meta property="og:title" content="Rink DJ: Hockey Soundboard">
+<meta property="og:description" content="Every game moment, one tap away. Free for iPhone and Android.">
+<meta property="og:image" content="img/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{--bg:#0D1016;--card:#161A23;--raised:#232937;--text:#E8EBF0;--muted:#8B93A7;
+--red:#E5484D;--blue:#3E63DD;--orange:#F76B15;--purple:#8E4EC6;--teal:#12A594;--pink:#D6409F}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--text)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{display:flex;align-items:center;gap:12px;padding:18px 0}
+header.top img{width:40px;height:40px;border-radius:10px}
+header.top span{font-weight:600;font-size:19px}
+.hero{display:grid;gap:32px;padding:24px 0 48px;align-items:center}
+.hero h1{font-size:40px;line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:19px;margin:0 0 24px;max-width:34em}
+.soon{display:inline-block;background:var(--raised);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--text)}
+.phone{justify-self:center;width:min(300px,78vw);border-radius:34px;border:6px solid #262c3a;box-shadow:0 30px 80px rgba(0,0,0,.5);display:block}
+h2{font-size:28px;line-height:1.2;margin:0 0 20px;letter-spacing:-.01em}
+.features{display:grid;gap:12px;padding:8px 0 48px}
+.feat{background:var(--card);border-radius:18px;padding:18px 20px 18px 24px;position:relative;overflow:hidden}
+.feat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.feat b{display:block;font-size:18px;margin-bottom:4px}
+.feat span{color:var(--muted);font-size:16px}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 24px;margin-bottom:32px}
+.shots img{flex:0 0 auto;width:220px;border-radius:24px;scroll-snap-align:start;border:4px solid #262c3a}
+.test{background:var(--card);border-radius:24px;padding:28px 20px;margin-bottom:48px}
+.test p{color:var(--muted);margin:0 0 20px;max-width:40em}
+form{display:flex;flex-direction:column;gap:10px;max-width:520px}
+input[type=email],input[type=text]{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--raised);border-radius:14px;padding:14px 16px;min-height:52px}
+input[type=email]:focus,input[type=text]:focus{outline:2px solid var(--blue);outline-offset:1px}
+button{font:inherit;font-weight:600;color:#fff;background:var(--red);border:0;border-radius:14px;padding:14px 20px;min-height:52px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.note{font-size:14px;color:var(--muted);margin:4px 0 0}
+.msg{font-size:16px;margin:8px 0 0;min-height:1.5em}
+footer{border-top:1px solid var(--raised);padding:24px 0 40px;color:var(--muted);font-size:15px;display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+@media (min-width:820px){
+  .hero{grid-template-columns:1.15fr .85fr;padding:48px 0 72px}
+  .hero h1{font-size:56px}
+  .features{grid-template-columns:repeat(3,1fr)}
+  .shots{overflow:visible;justify-content:space-between}
+  .shots img{width:calc((100% - 64px)/5)}
+  .test{padding:40px}
+  form{flex-direction:row;flex-wrap:wrap}
+  form input{flex:1 1 280px}
+  form .note{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><img src="img/icon.png" alt=""><span>Rink DJ</span></header>
+
+  <section class="hero">
+    <div>
+      <h1>Every game moment, one tap away.</h1>
+      <p>Set up a button for goals, penalties, whistles and warm-ups. When it happens, tap it. No scrolling through your music while the game goes on.</p>
+      <span class="soon">Free · Coming soon to iPhone and Android</span>
+    </div>
+    <img class="phone" src="img/1-board.jpg" alt="Rink DJ board with buttons for Warm-up, Anthem, Goal, Opponent Goal, Penalty, Stoppage, Hype and Final Horn" width="300" height="652">
+  </section>
+
+  <h2>Built for the person running music</h2>
+  <section class="features">
+    <div class="feat" style="--c:var(--red)"><b>A button for every situation</b><span>Goal, penalty, stoppage, warm-up. Up to 8, named and colored your way.</span></div>
+    <div class="feat" style="--c:var(--orange)"><b>Starts at the good part</b><span>Set where each song begins, so the chorus hits when the puck goes in.</span></div>
+    <div class="feat" style="--c:var(--blue)"><b>Tap to fade</b><span>Tap again and it fades out. Or let it fade on its own after a set time.</span></div>
+    <div class="feat" style="--c:var(--purple)"><b>See what's next</b><span>Each button shows its next song. Skip it or pick a different one.</span></div>
+    <div class="feat" style="--c:var(--teal)"><b>A board for each team</b><span>Keep separate profiles for youth and adult leagues. Switch in a tap.</span></div>
+    <div class="feat" style="--c:var(--pink)"><b>Works without service</b><span>Songs on your phone always play. So do downloaded Apple Music songs on iPhone.</span></div>
+  </section>
+
+  <section class="shots" aria-label="Screenshots">
+    <img src="img/1-board.jpg" alt="The board" loading="lazy">
+    <img src="img/2-live.jpg" alt="A goal song playing" loading="lazy">
+    <img src="img/3-pick-next.jpg" alt="Picking the next song" loading="lazy">
+    <img src="img/4-start-time.jpg" alt="Setting a song's start time" loading="lazy">
+    <img src="img/5-profiles.jpg" alt="Profiles for different teams" loading="lazy">
+  </section>
+
+  <section class="test" id="android-testers">
+    <h2>Android parents: help us launch</h2>
+    <p>Google needs 12 people to test Rink DJ for 14 days before it can go on the Play Store. Leave your name and the Gmail address you use for the Play Store and we'll send you an invite. Install the app and keep it for two weeks. That's it.</p>
+    <form id="signup" novalidate>
+      <label for="name" class="note" style="margin:0">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Jamie Smith" required>
+      <label for="email" class="note" style="margin:0">Gmail address</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required>
+      <button type="submit">Sign me up</button>
+      <p class="note">We use these only to send the test invite, and delete them after launch. <a href="privacy.html#testers">Privacy</a></p>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <footer>
+    <span>© 2026 Rink DJ</span>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:rinkdj@gobench.io">rinkdj@gobench.io</a>
+  </footer>
+</div>
+<script>
+// Google Form that collects tester addresses. Fill these in once the form exists.
+var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScEo1GieOXsTqrtIsryDm51WeU3CTdKJHHS0ZMIdFYgLkqOPQ/formResponse";
+var NAME_FIELD = "entry.1647725288";
+var EMAIL_FIELD = "entry.42946309";
+(function(){
+  var f=document.getElementById('signup'),m=document.getElementById('msg'),b=f.querySelector('button'),i=document.getElementById('email'),n=document.getElementById('name');
+  if(!FORM_ACTION){b.disabled=true;m.textContent='Sign-up opens soon.';}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=i.value.trim(),nm=n.value.trim();
+    if(!nm){m.textContent='Please enter your name.';n.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent='Please enter a valid email address.';i.focus();return;}
+    b.disabled=true;m.textContent='Sending…';
+    var d=new FormData();d.append(NAME_FIELD,nm);d.append(EMAIL_FIELD,v);
+    fetch(FORM_ACTION,{method:'POST',mode:'no-cors',body:d})
+      .then(function(){m.textContent='Thanks! Watch your inbox for the invite.';f.reset();})
+      .catch(function(){m.textContent='Something went wrong. Email rinkdj@gobench.io instead.';b.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>
